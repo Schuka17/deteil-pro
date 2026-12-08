@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Запись · DETAIL PRO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111719;color:#f1f3eb;font:16px/1.5 system-ui}main{max-width:680px;margin:auto;padding:36px 22px}header{font-weight:850;letter-spacing:.13em;border-bottom:1px solid #485355;padding-bottom:18px}header b{color:#c8f47b}h1{font-size:clamp(34px,7vw,56px);line-height:1.04;margin-bottom:12px}p{color:#bcc8c5}form{display:grid;gap:14px}label{display:grid;gap:5px}input,select,button{width:100%;padding:12px;border:1px solid #54615d;border-radius:6px;color:inherit;background:#202927;font:inherit;color-scheme:dark}button{background:#c8f47b;color:#162111;font-weight:700;cursor:pointer}button:disabled{opacity:.55}output{color:#e0efbf}
+</style><main><header>DETAIL <b>PRO</b> · ПОДОЛЬСК</header><h1>Запись на детейлинг</h1><p>Учебная форма. Придумай имя и укажи адрес вида pilot@example.com.</p>
+<form id="booking"><label>Вымышленное имя<input name="name" required maxlength="100"></label><label>Тестовая почта<input type="email" name="email" required pattern="[^@ ]+@example[.]com" maxlength="120" placeholder="pilot@example.com"></label><label>Услуга<select required name="service"><option value="">Выбери услугу</option><option>Полировка кузова</option><option>Химчистка салона</option><option>Защита кузова</option></select></label><label>Дата визита<input type="date" name="date" required></label><button>Отправить заявку</button><output role="status"></output></form></main>
+<script>
+const form=document.querySelector('form'), statusBox=form.querySelector('output'), button=form.querySelector('button');
+form.onsubmit=async event=>{
+  event.preventDefault();
+  button.disabled=true;
+  statusBox.textContent='Отправляем…';
+  try {
+    const response=await fetch('/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+    const result=await response.json();
+    if(!response.ok) throw Error(result.error);
+    statusBox.textContent='Заявка №'+result.id+' зарегистрирована.';
+    form.reset();
+  } catch(error){statusBox.textContent=error.message || 'Ошибка соединения';}
+  finally{button.disabled=false;}
+};
+</script></html>
