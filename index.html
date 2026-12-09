@@ -74,19 +74,19 @@
     </div><p class="disclaimer">Цены примерные, учебные. Перед реальным запуском их необходимо подтвердить и скорректировать.</p></div></section>
 
     <section class="request-section" id="request"><div class="container request-grid"><div><p class="eyebrow">ВАШ АВТОМОБИЛЬ ЗАСЛУЖИВАЕТ ЛУЧШЕГО</p><h2>Начнём с <em>консультации.</em></h2><p class="request-copy">Оставьте контакты и расскажите, какая услуга вас интересует. Мы свяжемся с вами, чтобы обсудить детали.</p><div class="contact-mini"><span>ЛОКАЦИЯ</span><strong>Подольск, Московская область</strong></div></div>
-      <form class="request-form" id="lead-form">
-        <label for="name">Ваше имя</label><input id="name" name="name" type="text" placeholder="Как к вам обращаться" required>
-        <label for="phone">Номер телефона</label><input id="phone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+      <form class="request-form" id="lead-form" data-endpoint="https://script.google.com/macros/s/AKfycbzaGC9oJ6wrL6y7g9WnpRk9gNO8yCxlMP4T8BloxhyBVFAyzX2lGG5blLtO6RODlbe6/exec">
+        <label for="name">Ваше имя</label><input id="name" name="name" type="text" maxlength="80" placeholder="Как к вам обращаться" required>
+        <label for="phone">Номер телефона</label><input id="phone" name="phone" type="tel" maxlength="25" placeholder="+7 (___) ___-__-__" required>
         <label for="service">Интересующая услуга</label><select id="service" name="service" required><option value="">Выберите услугу</option><option>Полировка кузова</option><option>Керамическое покрытие</option><option>Химчистка салона</option><option>Детейлинг-мойка</option><option>Нужна консультация</option></select>
         <label class="consent"><input type="checkbox" required><span>Я даю согласие на обработку персональных данных и принимаю <a href="privacy.html" target="_blank">политику конфиденциальности</a>.</span></label>
         <button class="button button-primary submit-button" type="submit">Отправить заявку <b>↗</b></button>
-        <p class="form-hint">Демонстрационная форма: отправка заявок будет подключена после выбора сервиса приёма данных.</p>
+        <p class="form-hint">Учебная форма. Используйте вымышленные данные. Заявка сохранится в Google Таблицах.</p>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div></section>
   </main>
 
   <footer class="footer" id="contacts"><div class="container footer-top"><a class="logo" href="#top">DETAIL<span>PRO</span><small>Подольск</small></a><p>Профессиональный уход<br>за вашим автомобилем.</p><div class="footer-links"><a href="#services">Услуги</a><a href="#prices">Цены</a><a href="#request">Запись</a><a href="privacy.html">Политика данных</a></div><div class="footer-contact"><span>ГОРОД</span><strong>Подольск, Московская область</strong><span>ТЕЛЕФОН</span><strong>Уточняется</strong></div></div><div class="container footer-bottom"><span>© 2026 DETAIL PRO. Учебный проект.</span><a href="#top">НАВЕРХ ↑</a></div></footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=sheets1"></script>
 </body>
 </html>
