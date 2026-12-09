@@ -18,7 +18,7 @@ function doPost(e) {
     const sheet = SpreadsheetApp.openById(bookId).getSheetByName('Заявки');
     const count = sheet.getLastRow() - 1;
     if (count && sheet.getRange(2, 6, count, 1).createTextFinder(id).matchEntireCell(true).findNext()) return reply(true);
-    sheet.appendRow([new Date(), name.trim(), phone, service, 'Новая', id]);
+    sheet.appendRow([new Date(), name.trim(), "'" + phone, service, 'Новая', id]);
     SpreadsheetApp.flush();
     return reply(true);
   } catch (error) {
