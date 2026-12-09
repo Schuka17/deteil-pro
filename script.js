@@ -26,11 +26,39 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 });
 
 const form = document.getElementById('lead-form');
-const status = document.getElementById('form-status');
-
-form.addEventListener('submit', event => {
+const feedback = document.getElementById('form-status');
+const submit = form.querySelector('button[type="submit"]');
+const endpoint = form.dataset.endpoint;
+let requestId;
+form.addEventListener('input', () => { requestId = undefined; });
+form.addEventListener('submit', async event => {
   event.preventDefault();
-  if (!form.reportValidity()) return;
-  status.textContent = 'Форма работает в демонстрационном режиме. Для реального приёма заявок подключите российский сервис или сервер.';
-  form.reset();
+  if (submit.disabled || !form.reportValidity()) return;
+  if (!endpoint) {
+    feedback.textContent = 'Приём заявок временно недоступен.';
+    return;
+  }
+  const fields = Object.fromEntries(new FormData(form));
+  fields.consent = form.querySelector('input[type="checkbox"]').checked;
+  requestId ||= crypto.randomUUID();
+  fields.id = requestId;
+  submit.disabled = true;
+  feedback.textContent = 'Отправляем заявку…';
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      body: JSON.stringify(fields),
+      signal: AbortSignal.timeout(30000)
+    });
+    if (!response.ok || !(await response.json()).ok) throw new Error('Unconfirmed');
+    if (requestId === fields.id) {
+      form.reset();
+      requestId = undefined;
+    }
+    feedback.textContent = 'Спасибо! Заявка принята.';
+  } catch {
+    feedback.textContent = 'Не удалось подтвердить запись. Проверьте имя и телефон и повторите отправку.';
+  } finally {
+    submit.disabled = false;
+  }
 });
